@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Si Bolang - Jelajah Negeri</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#bdeedb;--green:#58cc8a;--gd:#3aa56b;--yel:#ffe27a;--yd:#e8b92f;--sky:#bfe6ff;--skd:#6bb8ea;--ink:#2f4a47;--pink:#ffb7c9;--bg:#effaf4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Fredoka,"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding:14px 14px 96px;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+h2,h3{margin:8px 0}
+.card{background:#fff;border-radius:24px;padding:14px;margin:10px 0;border:3px solid var(--mint)}
+.b{display:block;width:100%;border:0;border-radius:18px;padding:13px;font:600 17px Fredoka,sans-serif;color:#fff;background:var(--green);box-shadow:0 5px 0 var(--gd);margin:12px 0 8px;cursor:pointer}
+.b:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gd)}
+.b.y{background:var(--yel);color:#7a5a00;box-shadow:0 5px 0 var(--yd)}
+.b.g{background:#e3eeea;color:var(--ink);box-shadow:0 5px 0 #c3d4ce}
+.b.r{background:#ff8a8a;box-shadow:0 5px 0 #d85c5c}
+.sm{display:inline-block;width:auto;padding:6px 12px;font-size:14px;margin:2px;border-radius:12px;box-shadow:0 3px 0 var(--gd)}
+input,select,textarea{width:100%;padding:12px;border-radius:14px;border:3px solid var(--mint);font:500 16px Fredoka,sans-serif;margin:4px 0 8px;background:#fff;color:var(--ink)}
+label{font-weight:600;font-size:14px}
+.hero{background:linear-gradient(var(--sky),#e9fbf1);border-radius:30px;padding:18px;text-align:center;border:3px solid #fff;box-shadow:0 6px 0 var(--mint)}
+.scene{font-size:84px;line-height:1;position:relative;display:inline-block}
+.scene i{position:absolute;font-style:normal;font-size:46px;bottom:-4px;animation:bob 2s ease-in-out infinite}
+.scene i:first-child{left:-48px}.scene i:last-child{right:-48px;animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.bar{height:16px;background:#e3eeea;border-radius:9px;overflow:hidden}.bar div{height:100%;background:var(--yel);border-radius:9px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;background:#fff;border-top:3px solid var(--mint);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;max-width:100px;border:0;background:none;font:600 11px Fredoka,sans-serif;color:#7b9a93;padding:6px 2px;border-radius:14px}
+.nav button span{display:block;font-size:24px}.nav .on{background:var(--mint);color:var(--ink)}
+.map{overflow:auto;border-radius:24px;border:3px solid #fff;box-shadow:0 5px 0 var(--sky);background:#d9f2ff}
+.n circle{fill:#fff;stroke:var(--green);stroke-width:4;cursor:pointer}
+.n.cur circle{fill:var(--yel);stroke:var(--yd);animation:pul 1.2s infinite}
+.n.lock circle{stroke:#b9c7c3;fill:#eef3f1}.n .lb{fill:var(--ink);font-family:Fredoka,sans-serif;font-weight:600}
+@keyframes pul{50%{r:27}}
+.ov{position:fixed;inset:0;background:#2f4a4799;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.md{background:#fff;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:30px 30px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.th{width:100%;max-height:180px;object-fit:cover;border-radius:18px;margin:6px 0}
+.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:2px dashed var(--mint)}.row>div{flex:1;min-width:0}
+.opt{border:3px solid var(--mint);box-shadow:0 4px 0 var(--mint);background:#fff;color:var(--ink);text-align:left}
+.opt.ok{background:#c9f5d9;border-color:var(--green)}.opt.no{background:#ffd9d9;border-color:#ff8a8a;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.f{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:15px}.f b{color:var(--gd)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st .card{text-align:center;margin:0}.st big{font-size:32px;font-weight:700;display:block}
+.tg{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;z-index:20}
+.tabs{display:flex;gap:8px}.tabs .b{margin:6px 0}
+.vp{position:fixed;inset:0;overflow:auto;background:linear-gradient(#8fd3ff,#dff6ff 45%,#c9f3de);z-index:3}
+.sz{position:relative}
+.stage{position:absolute;left:0;top:0;width:1400px;height:600px;transform-origin:0 0;perspective:1100px;perspective-origin:50% 30%}
+.plane{position:absolute;left:0;top:50px;width:1400px;height:560px;transform:rotateX(52deg);transform-style:preserve-3d;border-radius:60px;background:#d9f2ff;box-shadow:0 18px 0 #8cc7e8,0 34px 40px #0003}
+.plane svg{position:absolute;inset:0;border-radius:60px}
+.av{position:absolute;transform:translate(-50%,-100%) rotateX(-52deg);transform-origin:50% 100%;width:70px;pointer-events:none;z-index:4;text-align:center}
+.av .bh{animation:bob 1.4s ease-in-out infinite}
+.av .hd{width:62px;height:62px;border-radius:50%;margin:0 auto;border:4px solid #fff;background:#ffe27a center/cover;box-shadow:0 4px 0 #e8b92f;font-size:34px;line-height:54px}
+.av .bd{width:30px;height:26px;margin:-6px auto 0;border-radius:12px 12px 8px 8px;background:var(--green);border:3px solid #fff}
+.av .sh{width:44px;height:12px;margin:2px auto 0;border-radius:50%;background:#0003}
+.ft{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;animation:fd 1.6s forwards}
+@keyframes fd{to{opacity:0;transform:scale(.3)}}
+.hud{position:fixed;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px 0;z-index:6;pointer-events:none}
+.hud>*{pointer-events:auto;background:#fff;border-radius:16px;padding:6px 12px;font-weight:600;border:3px solid var(--mint)}
+.rot{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;background:var(--yel);padding:8px 14px;border-radius:16px;font-weight:600;color:#7a5a00;white-space:nowrap}
+@media (orientation:portrait){.rot{display:block}}
+@media (orientation:landscape){.ov{align-items:center}.md{border-radius:30px;max-height:94vh}}
+.mav{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--mint);vertical-align:middle}
+</style></head><body>
+<div id="app" style="padding:20px;text-align:center">Memuat Si Bolang v3...</div><div id="ov"></div>
+<script>
+onerror=(m,s,l,c)=>{document.getElementById("app").innerHTML="<b>Error:</b> "+m+" (baris "+l+")"};
+// ====== KONFIGURASI ======
+const GAS_URL='https://script.google.com/macros/s/AKfycbzWyBTsrydbt_mLYZqllxhQTlurYIe2lA6kJgj9uBbQNMk0AkiXm3ZLujDqjNCpeU1LjA/exec'; // tempel URL Web App Google Apps Script di sini. Kosong = mode demo (data tersimpan di browser)
+const ADMIN={u:'admin',p:'admin123'}; // ganti kredensial guru
+// nama, ibukota, lon, lat, ikon  (urutan Sabang -> Merauke)
+const P=[["Aceh","Banda Aceh",96.9,4.7,"🕌"],["Sumatera Utara","Medan",98.7,2.5,"🏞️"],["Sumatera Barat","Padang",100.3,-.9,"🏠"],["Riau","Pekanbaru",101.8,.5,"🛶"],["Kepulauan Riau","Tanjungpinang",104.5,1,"🌉"],["Jambi","Jambi",103.6,-1.6,"🏯"],["Bengkulu","Bengkulu",102.3,-3.8,"🌺"],["Sumatera Selatan","Palembang",104,-3.3,"🍲"],["Bangka Belitung","Pangkalpinang",106.1,-2.1,"🏖️"],["Lampung","Bandar Lampung",105.3,-4.8,"🐘"],["Banten","Serang",106.1,-6.4,"🦏"],["DKI Jakarta","Jakarta",106.8,-6.2,"🗼"],["Jawa Barat","Bandung",107.6,-6.9,"🎶"],["Jawa Tengah","Semarang",110,-7.2,"🛕"],["DI Yogyakarta","Yogyakarta",110.4,-7.9,"👑"],["Jawa Timur","Surabaya",112.5,-7.6,"🐂"],["Bali","Denpasar",115.2,-8.4,"🩰"],["Nusa Tenggara Barat","Mataram",117.4,-8.6,"⛰️"],["Nusa Tenggara Timur","Kupang",121,-9.6,"🦎"],["Kalimantan Barat","Pontianak",110.5,0,"🌴"],["Kalimantan Tengah","Palangka Raya",113.5,-1.7,"🌿"],["Kalimantan Selatan","Banjarmasin",115.3,-3,"🛒"],["Kalimantan Timur","Samarinda",116.5,.5,"🦧"],["Kalimantan Utara","Tanjung Selor",116,3,"🦜"],["Sulawesi Utara","Manado",124.8,1.5,"🐠"],["Gorontalo","Gorontalo",123,.6,"🏰"],["Sulawesi Tengah","Palu",120.5,-1,"🦉"],["Sulawesi Barat","Mamuju",119.3,-2.5,"⛵"],["Sulawesi Selatan","Makassar",120,-4,"🚢"],["Sulawesi Tenggara","Kendari",122.2,-4,"🐃"],["Maluku Utara","Sofifi",127.8,1.5,"🌶️"],["Maluku","Ambon",129,-3.3,"🥥"],["Papua Barat Daya","Sorong",131.5,-1,"🦅"],["Papua Barat","Manokwari",133.5,-1.3,"🪶"],["Papua","Jayapura",138,-3,"🦜"],["Papua Tengah","Nabire",136,-4,"🏹"],["Papua Pegunungan","Wamena",139,-4.5,"🏔️"],["Papua Selatan","Merauke",140.4,-8.5,"🦘"]];
+const ISL=[[101,-.3,7,1,52],[109.8,-7.5,6.5,.6,5],[114,.3,4.6,3.6,0],[121,-2.2,1.7,3.2,0],[137.5,-4.5,5,2.6,0],[118,-8.9,4.5,.5,4],[128,-2,1.2,2.3,0]];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>[...a].sort(()=>Math.random()-.5),pr=(lo,la,W,H)=>[40+(lo-94)/48*(W-80),40+(6-la)/17*(H-80)];
+let S={players:[],provinces:[],questions:[],scores:[]},role=null,me=null,tab='home',lr='s',FC,Q,qp=0;
+try{S={...S,...JSON.parse(localStorage.sb||'{}')}}catch(e){}
+if(S.provinces.length!=P.length){S.provinces=P.map((p,i)=>({id:i,nama:p[0],ibukota:p[1],ikon:p[4],bahasa:'',pakaian:'',makanan:'',senjata:'',img:''}))}
+const cache=()=>{try{localStorage.sb=JSON.stringify(S)}catch(e){toast('Memori penuh, gambar terlalu besar')}};
+function post(o,beacon){if(!GAS_URL)return;const b=JSON.stringify(o);if(beacon&&navigator.sendBeacon)return navigator.sendBeacon(GAS_URL,b);fetch(GAS_URL,{method:'POST',mode:'no-cors',body:b}).catch(()=>{})}
+function save(n){cache();post({action:'save',sheet:n,rows:S[n]})}
+async function pull(){if(!GAS_URL)return;try{const d=await (await fetch(GAS_URL)).json(),mine=me&&sc(me.nisn);
+ ['players','questions','scores'].forEach(k=>S[k]=d[k]||[]);if(d.provinces&&d.provinces.length)S.provinces=d.provinces.map(p=>({...p,id:Number(p.id)}));else save('provinces');
+ if(mine){const s=sc(me.nisn);if(!s||Number(s.done)<Number(mine.done)){S.scores=S.scores.filter(x=>x!=s);S.scores.push(mine);post({action:'progress',row:mine})}}
+ cache();if(!document.querySelector('.ov .md')&&['rank','dash'].includes(tab))app()}catch(e){}}
+const sc=n=>S.scores.find(x=>String(x.nisn)==String(n)),dn=n=>Number(sc(n)?.done||0);
+function toast(t){const e=document.createElement('div');e.className='tg';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+const modal=h=>$('#ov').innerHTML=`<div class="ov"><div class="md">${h}</div></div>`,closeM=()=>$('#ov').innerHTML='';
+// ====== LOGIN ======
+function login(){return `<div class="hero"><div class="scene"><i>🐱</i>🏠<i>🐶</i></div><h2>Si Bolang</h2><div>Si Bocah Petualang Jelajah Negeri</div></div>
+<div class="card"><div class="tabs"><button class="b ${lr=='s'?'':'g'}" onclick="lr='s';app()">Siswa</button><button class="b ${lr=='a'?'':'g'}" onclick="lr='a';app()">Guru</button></div>
+<label>${lr=='s'?'Nama':'Username'}</label><input id="u" autocomplete="off"><label>${lr=='s'?'NISN':'Password'}</label><input id="p" type="${lr=='s'?'text':'password'}" inputmode="${lr=='s'?'numeric':'text'}">
+<button class="b" onclick="doLogin()">Masuk</button></div>`}
+async function doLogin(){const u=$('#u').value.trim(),p=$('#p').value.trim();
+ if(lr=='a'){if(u==ADMIN.u&&p==ADMIN.p){role='a';tab='dash';app();pull()}else toast('Username atau password salah');return}
+ await pull();const x=S.players.find(y=>y.nama.toLowerCase()==u.toLowerCase()&&String(y.nisn)==p);
+ if(!x)return toast('Nama atau NISN tidak cocok. Tanya gurumu ya!');me=x;role='s';tab='home';app()}
+function logout(){flush();role=me=null;app()}
+// ====== SISWA ======
+const NS=[['home','🏠','Beranda'],['map','🗺️','Peta'],['rank','🏆','Skor'],['me','🐾','Saya']],NA=[['dash','📊','Dashboard'],['players','👧','Pemain'],['prov','🏝️','Provinsi'],['quiz','❓','Kuis'],['rank','🏆','Skor']];
+const nav=l=>`<div class="nav">${l.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';app()"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div>`;
+function stu(){const d=dn(me.nisn),n=P.length;let h='';
+ if(tab=='home')h=`<div class="hero"><div class="scene"><i>🐱</i>🏠<i>🐶</i></div><h2>Halo, ${esc(me.nama)}!</h2><div>Ayo jelajahi negeri dari Sabang sampai Merauke</div><div class="bar" style="margin:14px 0 4px"><div style="width:${d/n*100}%"></div></div><small>${d} dari ${n} provinsi</small></div><button class="b" onclick="tab='map';app()">${d?'Lanjutkan Petualangan':'Mulai Petualangan'}</button>${d>=n?'<button class="b y" onclick="cert()">Lihat Sertifikat</button>':''}`;
+ if(tab=='map')return board(d);
+ if(tab=='rank')h=`<h3>Papan Skor</h3>${rank()}`;
+ if(tab=='me')h=`<div class="card"><h3>${esc(me.nama)}</h3>NISN ${esc(me.nisn)} · Kelas ${esc(me.kelas||'-')}<br>Skor ${sc(me.nisn)?.skor||0} · ${d}/${n} provinsi</div>${d>=n?'<button class="b y" onclick="cert()">Sertifikat Si Bolang</button>':''}<button class="b g" onclick="logout()">Keluar</button>`;
+ return h+nav(NS)}
+function mapSVG(d){const W=1400,H=560;let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+ ISL.forEach(([lo,la,rx,ry,r])=>{const[a,b]=pr(lo,la,W,H);s+=`<ellipse cx="${a}" cy="${b+12}" rx="${rx*(W-80)/48}" ry="${ry*(H-80)/17}" fill="#6fc59b" transform="rotate(${r} ${a} ${b+12})"/><ellipse cx="${a}" cy="${b}" rx="${rx*(W-80)/48}" ry="${ry*(H-80)/17}" fill="#bdeedb" stroke="#fff" stroke-width="4" transform="rotate(${r} ${a} ${b})"/>`});
+ const pt=P.map(p=>pr(p[2],p[3],W,H));s+=`<polyline points="${pt.join(' ')}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>`;
+ pt.forEach(([x,y],i)=>{const c=i<d?'':i==d?'cur':'lock',v=S.provinces[i];s+=`<g class="n ${c}" onclick="openProv(${i})"><circle cx="${x}" cy="${y}" r="22"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22">${i>d?'🔒':esc(v.ikon)}</text>${i<d?`<text x="${x+14}" y="${y-14}" font-size="16">⭐</text>`:''}<text x="${x}" y="${y+42}" text-anchor="middle" font-size="16" class="lb">${esc(v.nama)}</text></g>`});return s+'</svg>'}
+function openProv(i){if(i>dn(me.nisn))return toast('Selesaikan provinsi sebelumnya dulu ya 🔒');Q={i};profile()}
+function profile(){const v=S.provinces[Q.i],d=dn(me.nisn),r=[['Ibukota',v.ibukota],['Bahasa daerah',v.bahasa],['Pakaian adat',v.pakaian],['Makanan khas',v.makanan],['Senjata tradisional',v.senjata]].filter(x=>x[1]);
+ modal(`<h2>${esc(v.ikon)} ${esc(v.nama)}</h2>${v.img?`<img class="th" src="${esc(v.img)}">`:''}<div class="f">${r.map(x=>`<b>${x[0]}</b><span>${esc(x[1])}</span>`).join('')}</div>${Q.i==d?'<button class="b y" onclick="startQ()">Aku sudah belajar, mulai kuis!</button>':''}<button class="b g" onclick="closeM()">Tutup</button>`)}
+function qsFor(i){const q=S.questions.filter(x=>x.prov==i);if(q.length)return q.map(x=>({q:x.q,o:[x.o1,x.o2,x.o3,x.o4],k:Number(x.k)}));
+ const c=S.provinces[i].ibukota,o=shuf([c,...shuf(S.provinces.filter((_,j)=>j!=i).map(p=>p.ibukota)).slice(0,3)]);return[{q:'Apa ibukota provinsi '+S.provinces[i].nama+'?',o,k:o.indexOf(c)}]}
+function startQ(){Q.qs=qsFor(Q.i);Q.n=0;showQ()}
+function showQ(){const q=Q.qs[Q.n];modal(`<small>Pertanyaan ${Q.n+1} dari ${Q.qs.length}</small><h3>${esc(q.q)}</h3>${q.o.map((o,k)=>`<button class="b opt" onclick="ans(${k},this)">${esc(o)}</button>`).join('')}`)}
+function ans(k,el){const q=Q.qs[Q.n];if(k!=q.k){el.classList.add('no');setTimeout(()=>{modal(`<h2>Ups, belum tepat! 😿</h2><p>Baca profil provinsi sekali lagi, lalu coba kuis dari awal.</p><button class="b" onclick="profile()">Baca lagi</button>`)},700);return}
+ el.classList.add('ok');setTimeout(()=>{if(++Q.n<Q.qs.length)return showQ();const s=mySc();s.done=Q.i+1;s.skor=Number(s.skor||0)+10*Q.qs.length;prog();
+  if(s.done>=P.length){s.selesai=1;prog();modal(`<h2>🎉 Hore! Kamu sampai Merauke!</h2><button class="b y" onclick="cert()">Ambil Sertifikat</button>`)}
+  else modal(`<h2>🌟 Hebat! ${esc(S.provinces[Q.i].nama)} selesai</h2><p>Provinsi berikutnya sudah terbuka.</p><button class="b" onclick="closeM();tab='map';trv=[${Q.i},${Q.i+1}];app()">Lanjut jalan</button>`)},600)}
+function mySc(){let s=sc(me.nisn);if(!s){s={nisn:me.nisn,nama:me.nama,kelas:me.kelas||'',done:0,skor:0,selesai:0,waktu:''};S.scores.push(s)}return s}
+function prog(beacon){if(role!='s')return;const s=mySc();s.waktu=new Date().toLocaleString('id-ID');cache();post({action:'progress',row:s},beacon)}
+function flush(){if(role=='s'&&me)prog(true)}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+function rank(){const L=S.players.map(p=>({...p,...(sc(p.nisn)||{})})).map(p=>({nama:p.nama,foto:p.foto,kelas:p.kelas,done:Number(p.done||0),skor:Number(p.skor||0),waktu:p.waktu})).sort((a,b)=>b.done-a.done||b.skor-a.skor);
+ return L.length?`<div class="card">${L.map((p,i)=>`<div class="row"><b>${['🥇','🥈','🥉'][i]||i+1}</b>${p.foto?`<img class="mav" src="${esc(p.foto)}">`:'🧒'}<div>${esc(p.nama)}<br><small>Kelas ${esc(p.kelas||'-')} · ${p.done}/${P.length} provinsi${role=='a'&&p.waktu?' · '+esc(p.waktu):''}</small></div><b>${p.skor}</b></div>`).join('')}</div>`:'<div class="card">Belum ada pemain.</div>'}
+// ====== SERTIFIKAT ======
+function cert(){const c=document.createElement('canvas');c.width=1123;c.height=794;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1123,794);g.addColorStop(0,'#e4f9ee');g.addColorStop(1,'#d3eeff');x.fillStyle=g;x.fillRect(0,0,1123,794);
+ ISL.forEach(([lo,la,rx,ry,r])=>{const[a,b]=pr(lo,la,1123,794);x.beginPath();x.ellipse(a,b,rx*(1123-80)/48,ry*(794-80)/17,r*Math.PI/180,0,7);x.fillStyle='#bdeedbcc';x.fill()});
+ P.forEach(p=>{const[a,b]=pr(p[2],p[3],1123,794);x.beginPath();x.arc(a,b,6,0,7);x.fillStyle='#ffd24d';x.fill()});
+ x.fillStyle='#ffffffd9';x.beginPath();x.roundRect(90,110,943,574,40);x.fill();x.lineWidth=14;x.strokeStyle='#ffe27a';x.beginPath();x.roundRect(30,30,1063,734,50);x.stroke();
+ x.textAlign='center';x.fillStyle='#2f4a47';const t=(s,y,sz,col)=>{x.font=`700 ${sz}px Fredoka,Arial Rounded MT Bold,sans-serif`;x.fillStyle=col||'#2f4a47';x.fillText(s,561,y)};
+ x.font='70px serif';x.fillText('🐱  ⭐  🐶',561,100);t('SERTIFIKAT',190,64,'#3aa56b');t('Si Bolang - Jelajah Negeri',240,34,'#e8a800');t('Dengan bangga diberikan kepada',310,26);t(me.nama,400,64,'#2f8fd0');
+ x.fillRect(260,418,603,3);t('Kelas '+(me.kelas||'-')+' · NISN '+me.nisn,462,24);x.font='500 26px Fredoka,Arial,sans-serif';x.fillStyle='#2f4a47';
+ ['telah berhasil menjelajahi ke-38 provinsi dari Sabang sampai Merauke','dan menjawab seluruh pertanyaan dengan benar.'].forEach((s,i)=>x.fillText(s,561,530+i*38));
+ t('Skor: '+(sc(me.nisn)?.skor||0),630,28,'#3aa56b');x.font='500 22px Fredoka,Arial,sans-serif';x.fillStyle='#2f4a47';x.fillText(new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),300,660);x.fillText('Guru Pembimbing',820,660);
+ const u=c.toDataURL('image/png');modal(`<h3>Sertifikat</h3><img style="width:100%" src="${u}"><a class="b y" style="text-align:center;text-decoration:none" download="Sertifikat-SiBolang-${esc(me.nama)}.png" href="${u}">Unduh (PNG)</a><button class="b" onclick="pc('${u}')">Cetak A4</button><button class="b g" onclick="closeM()">Tutup</button>`)}
+function pc(u){const w=open('');w.document.write(`<style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:297mm;height:210mm}</style><img src="${u}" onload="print()">`)}
+// ====== ADMIN ======
+function adm(){let h='';const n=P.length;
+ if(tab=='dash'){const L=S.players,f=S.scores.filter(s=>Number(s.selesai)).length,av=L.length?Math.round(L.reduce((a,p)=>a+dn(p.nisn),0)/L.length/n*100):0;
+  h=`<h2>Dashboard Guru</h2><div class="st"><div class="card"><big>${L.length}</big>Pemain</div><div class="card"><big>${f}</big>Lulus & bersertifikat</div><div class="card"><big>${av}%</big>Rata-rata kemajuan</div><div class="card"><big>${S.questions.length}</big>Soal kuis</div></div><h3>Peringkat teratas</h3>${rank()}<button class="b g" onclick="logout()">Keluar</button>`}
+ if(tab=='players')h=`<h2>Data Pemain</h2><button class="b" onclick="editP()">+ Tambah pemain</button><div class="card">${S.players.map(p=>`<div class="row">${p.foto?`<img class="mav" src="${esc(p.foto)}">`:'🧒'}<div><b>${esc(p.nama)}</b><br><small>NISN ${esc(p.nisn)} · Kelas ${esc(p.kelas||'-')}</small></div><button class="b sm y" onclick="editP('${p.id}')">Ubah</button><button class="b sm r" onclick="delP('${p.id}')">Hapus</button></div>`).join('')||'Belum ada pemain. Tambahkan dulu.'}</div>`;
+ if(tab=='prov')h=`<h2>Profil Provinsi</h2><div class="card">${S.provinces.map((v,i)=>`<div class="row"><b>${esc(v.ikon)}</b><div>${i+1}. ${esc(v.nama)}<br><small>${v.bahasa||v.pakaian||v.makanan||v.senjata||v.img?'Profil terisi ✅':'Belum dilengkapi'}</small></div><button class="b sm y" onclick="editV(${i})">Isi</button></div>`).join('')}</div>`;
+ if(tab=='quiz'){const L=S.questions.filter(q=>q.prov==qp);h=`<h2>Pertanyaan Kuis</h2><select onchange="qp=this.value;app()">${S.provinces.map((v,i)=>`<option value="${i}" ${i==qp?'selected':''}>${esc(v.nama)}</option>`).join('')}</select><button class="b" onclick="editQ()">+ Tambah soal</button><div class="card">${L.map(q=>`<div class="row"><div>${esc(q.q)}<br><small>Jawaban: ${esc([q.o1,q.o2,q.o3,q.o4][q.k])}</small></div><button class="b sm y" onclick="editQ('${q.id}')">Ubah</button><button class="b sm r" onclick="delQ('${q.id}')">Hapus</button></div>`).join('')||'Belum ada soal. Sistem memakai soal otomatis "ibukota".'}</div>`}
+ if(tab=='rank')h=`<h2>Skor Realtime</h2><small>Diperbarui otomatis tiap 5 detik</small>${rank()}`;
+ return h+nav(NA)}
+function form(t,f,v,cb){modal(`<h3>${t}</h3>`+f.map(([k,l,ty,o])=>`<label>${l}</label>`+(ty=='ta'?`<textarea id="f_${k}" rows="2">${esc(v[k])}</textarea>`:ty=='sel'?`<select id="f_${k}">${o.map(([a,b])=>`<option value="${a}" ${a==v[k]?'selected':''}>${b}</option>`).join('')}</select>`:ty=='img'?`<input type="file" accept="image/*" onchange="img(this,'${k}')"><input id="f_${k}" type="hidden" value="${esc(v[k])}"><img id="pv_${k}" class="th" ${v[k]?`src="${esc(v[k])}"`:'hidden'}>`:`<input id="f_${k}" value="${esc(v[k])}">`)).join('')+`<button class="b" onclick="fs()">Simpan</button><button class="b g" onclick="closeM()">Batal</button>`);FC={f,cb}}
+function fs(){const o={};FC.f.forEach(([k])=>o[k]=$('#f_'+k).value.trim());FC.cb(o)}
+function img(el,key){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,(key=='foto'?140:320)/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.6);$('#f_'+key).value=u;$('#pv_'+key).src=u;$('#pv_'+key).hidden=false};im.src=r.result};r.readAsDataURL(f)}
+function editP(id){const p=S.players.find(x=>x.id==id)||{};form(id?'Ubah Pemain':'Tambah Pemain',[['nama','Nama'],['nisn','NISN'],['kelas','Kelas'],['foto','Foto wajah (avatar bubblehead)','img']],p,o=>{if(!o.nama||!o.nisn)return toast('Nama dan NISN wajib diisi');if(S.players.some(x=>String(x.nisn)==o.nisn&&x!=p))return toast('NISN sudah terdaftar');id?Object.assign(p,o):S.players.push({id:Date.now(),...o});save('players');closeM();app()})}
+function delP(id){if(confirm('Hapus pemain ini?')){S.players=S.players.filter(x=>x.id!=id);save('players');app()}}
+function editV(i){const v=S.provinces[i];form('Profil '+v.nama,[['ikon','Ikon daerah (emoji)'],['ibukota','Ibukota'],['bahasa','Bahasa daerah','ta'],['pakaian','Pakaian daerah','ta'],['makanan','Makanan khas','ta'],['senjata','Senjata tradisional','ta'],['img','Gambar provinsi','img']],v,o=>{Object.assign(v,o);save('provinces');closeM();app()})}
+function editQ(id){const q=S.questions.find(x=>x.id==id)||{k:0};form(id?'Ubah Soal':'Tambah Soal',[['q','Pertanyaan','ta'],['o1','Pilihan A'],['o2','Pilihan B'],['o3','Pilihan C'],['o4','Pilihan D'],['k','Jawaban benar','sel',[[0,'A'],[1,'B'],[2,'C'],[3,'D']]]],q,o=>{if(!o.q||!o.o1||!o.o2||!o.o3||!o.o4)return toast('Semua kolom wajib diisi');o.k=Number(o.k);id?Object.assign(q,o):S.questions.push({id:Date.now(),prov:qp,...o});save('questions');closeM();app()})}
+function delQ(id){if(confirm('Hapus soal ini?')){S.questions=S.questions.filter(x=>x.id!=id);save('questions');app()}}
+// ====== PAPAN 3D ======
+let trv=null;const NP=P.map(p=>pr(p[2],p[3],1400,560)),SC=()=>Math.max(.5,innerHeight/600);
+const foto=()=>(S.players.find(p=>String(p.nisn)==String(me?.nisn))||me||{}).foto||'';
+function board(d){const i=trv?trv[0]:Math.min(d,P.length-1),[x,y]=NP[i],f=foto();
+ return `<div class="vp" id="vp"><div class="sz" id="sz"><div class="stage" id="stg"><div class="plane" id="pl">${mapSVG(d)}<div class="av" id="av" style="left:${x}px;top:${y}px"><div class="bh" id="bh"><div class="hd" style="${f?`background-image:url(${f})`:''}">${f?'':'🧒'}</div><div class="bd"></div></div><div class="sh"></div></div></div></div></div></div><div class="hud"><div onclick="tab='home';exitFs();app()">← Beranda</div><div>⭐ ${d}/${P.length} · ${esc(S.provinces[Math.min(d,P.length-1)].nama)}</div><div>🏆 ${sc(me.nisn)?.skor||0}</div></div><div class="rot">📱 Putar ponsel ke landscape</div>`}
+function fit(){const v=$('#vp');if(!v)return;const s=SC();$('#stg').style.transform=`scale(${s})`;$('#sz').style.width=1400*s+'px';$('#sz').style.height=600*s+'px';cam()}
+function cam(){const v=$('#vp'),a=$('#av');if(v&&a)v.scrollLeft=parseFloat(a.style.left)*SC()-v.clientWidth/2}
+function travel(a,b){const av=$('#av'),bh=$('#bh'),pl=$('#pl');if(!av)return;bh.style.animation='none';const[x0,y0]=NP[a],[x1,y1]=NP[b],t0=performance.now();let lf=0;
+ (function f(t){const k=Math.min(1,(t-t0)/1800),x=x0+(x1-x0)*k,y=y0+(y1-y0)*k;av.style.left=x+'px';av.style.top=y+'px';bh.style.transform=`translateY(${-Math.abs(Math.sin(k*Math.PI*5))*26}px) rotate(${Math.sin(k*Math.PI*10)*6}deg)`;
+  if(t-lf>140){lf=t;const d=document.createElement('div');d.className='ft';d.style.left=x-6+'px';d.style.top=y-6+'px';pl.append(d);setTimeout(()=>d.remove(),1600)}
+  cam();if(k<1)requestAnimationFrame(f);else{bh.style.animation='';bh.style.transform='';trv=null;toast('Selamat datang di '+S.provinces[b].nama+'! 🎉')}})(t0)}
+function enterFs(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
+function exitFs(){try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+addEventListener('resize',fit);
+// ====== RENDER ======
+function app(){$('#app').innerHTML=!role?login():role=='s'?stu():adm();if(role=='s'&&tab=='map'){enterFs();fit();if(trv){const t=trv;setTimeout(()=>travel(t[0],t[1]),600)}}}
+app();setInterval(()=>{if(role&&['rank','dash'].includes(tab))pull()},5000);
+</script></body></html>
